@@ -1,0 +1,501 @@
+{
+  "metadata": {
+    "test_results_file": "data/test_results/exp_001_semantic_k5_noRerank_gpt-5.json",
+    "ground_truth_file": "data/testing_queries/testing_query.json",
+    "evaluator_model": "gpt-5",
+    "total_tests": 11
+  },
+  "results": {
+    "test_id_1": {
+      "query": "When did redetrmination begin for the COVID-19 Public Health Emergency unwind in New York State",
+      "answer": "- \"The Consolidated Appropriations Act of 2023 required states to begin the process of redetermining Medicaid eligibility for its members, which New York State (NYS) began in April 2023.\" [mu_no02_feb25_pr.pdf:3]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "The answer directly quotes the source, stating that the Consolidated Appropriations Act of 2023 required states to begin redetermining Medicaid eligibility and that New York State began this process in April 2023. This is explicitly supported by Chunk 4 from mu_no02_feb25_pr.pdf.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 1.0,
+          "reasoning": "The answer directly states that New York State began Medicaid redeterminations in April 2023, which addresses the 'when' aspect of the question clearly and stays on topic. The brief context provided does not detract from relevance.",
+          "missing_aspects": []
+        },
+        "citation_quality": {
+          "score": 0.9,
+          "reasoning": "The citation is properly formatted as [doc_id:page] and references an available document (mu_no02_feb25_pr.pdf). It plausibly supports both claims about the CAA 2023 and NYS beginning redeterminations in April 2023. Minor uncertainty remains about the exact page accuracy since the available chunk metadata does not specify pages, and the optional date was not included.",
+          "issues": [
+            "Page accuracy cannot be verified from provided chunk metadata (page listed as ?).",
+            "Date not included in citation (optional per format)."
+          ]
+        },
+        "completeness": {
+          "score": 1.0,
+          "reasoning": "The answer directly provides the key date—April 2023—matching the relevant context that NYS began redeterminations then, and includes the policy driver (Consolidated Appropriations Act of 2023). This fully addresses the 'when' asked in the query using the most pertinent chunk.",
+          "missing_info": []
+        }
+      },
+      "overall_score": 0.98,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_2": {
+      "query": "When did the public health emergency end?",
+      "answer": "- \"This guidance is intended to clarify the New York State (NYS) Medicaid program telehealth policy, including use of audio-only technology, following the federally declared Coronavirus Disease 2019 (COVID-19) Public Health Emergency (PHE), which ends on May 11, 2023.\" [mu_no3_feb23_speced_pr.pdf:1 — February 2023]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "The answer directly quotes Chunk 4, which explicitly states that the federally declared COVID-19 Public Health Emergency ends on May 11, 2023. The contextual details about the guidance clarifying NYS Medicaid telehealth policy and the use of audio-only technology are also present in Chunk 4. The citation matches the content and date.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.95,
+          "reasoning": "The answer directly states the end date of the federally declared COVID-19 Public Health Emergency as May 11, 2023, which addresses the query. It stays on topic, though it includes minor contextual details about NYS Medicaid telehealth guidance.",
+          "missing_aspects": [
+            "Clarification that the date refers to the U.S. federal COVID-19 Public Health Emergency specifically"
+          ]
+        },
+        "citation_quality": {
+          "score": 0.85,
+          "reasoning": "The single citation references an available document (mu_no3_feb23_speced_pr.pdf) and includes a plausible page number. The factual claim is appropriately tied to the cited source. However, the citation format deviates from the expected format by using an em dash and not the specified delimiter. Page accuracy cannot be fully verified, but it is likely acceptable.",
+          "issues": [
+            "Citation does not use the expected delimiter ' \u0014 ' between page and date.",
+            "Includes date with an em dash formatting rather than the specified format.",
+            "Page number accuracy cannot be confirmed from available information."
+          ]
+        },
+        "completeness": {
+          "score": 1.0,
+          "reasoning": "The answer directly cites the relevant chunk that specifies the federally declared COVID-19 Public Health Emergency end date (May 11, 2023) and provides appropriate context. Other chunks do not add additional necessary details about the end date.",
+          "missing_info": []
+        }
+      },
+      "overall_score": 0.958,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_3": {
+      "query": "When submitting a claim for Brixandi, how many units should be indicated on the claim?",
+      "answer": "- \"Effective April 1, 2024, for New York State (NYS) Medicaid fee-for-service (FFS), practitioners must submit a claim for BrixadiTM with a unit of “1” when the drug is administered in a medical office.\" [mu_no4_apr24_pr.pdf:3 — April 1, 2024]\n- \"24I: Days or Units\nEnter a value of “1” for all BrixadiTM claims.\" [mu_no4_apr24_pr.pdf:5]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "Both statements in the answer are directly supported by the provided source chunks. Chunk 2 explicitly states that, effective April 1, 2024, NYS Medicaid FFS claims for Brixadi must be submitted with a unit of '1' when administered in a medical office. Chunk 5 clearly instructs to enter a value of '1' for the 'Days or Units' field for all Brixadi claims. There are no extraneous or unsupported details.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 1.0,
+          "reasoning": "The answer directly states the required number of units ('1') for Brixadi claims and stays on topic without irrelevant details. It fully addresses the question as asked.",
+          "missing_aspects": []
+        },
+        "citation_quality": {
+          "score": 0.65,
+          "reasoning": "Both claims are cited to the correct document ID, and each claim has a citation. However, one citation is not in the expected format (uses an em dash and plain-text date instead of the specified delimiter), and the page accuracy cannot be confirmed from the provided chunks because page numbers are unspecified. Thus, while sources seem appropriate, formatting and verifiability issues reduce the score.",
+          "issues": [
+            "First citation not in expected format (uses '— April 1, 2024' instead of the specified delimiter).",
+            "Page numbers (3 and 5) cannot be verified from available chunks (pages are unspecified).",
+            "Unclear whether the date in the first citation matches the expected citation format; date should use the specified delimiter or be omitted."
+          ]
+        },
+        "completeness": {
+          "score": 0.9,
+          "reasoning": "The answer correctly states that claims for Brixadi should indicate a unit of “1,” using the key guidance from the provided context (chunks 2 and 5). It addresses the question directly and includes the 24I 'Days or Units' instruction. It omits additional relevant details from chunk 3 about HCPCS unit quantity being '1' for all formulations and the volumetric quantity in milliliters, which are tangential but reinforce the unit requirement.",
+          "missing_info": [
+            "All formulations of Brixadi must be submitted with a value of '1' as the HCPCS unit quantity.",
+            "Volumetric quantity should be entered in milliliters ('ml') for all claims."
+          ]
+        }
+      },
+      "overall_score": 0.91,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_4": {
+      "query": "What rate codes should FQHCs use to bill for audio only telehealth?",
+      "answer": "- \"FQHCs should bill the off-site rate code “4012” with CPT code “99429” appended with the GQ modifier to indicate the service was provided via audio-only (telephonic) telehealth.\" [mu_no2_feb22_pr:6 — feb22]\n- \"FQHCs should bill the off-site rate code “4012” with CPT code “99429” appended with the GQ modifier to indicate the service was provided via audio-only (telephonic) telehealth.\" [mu_no13_nov21_pr:6 — nov21]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "Both statements in the answer exactly match the source text in chunks 4 and 5. They correctly identify that FQHCs should use the off-site rate code 4012 with CPT 99429 and the GQ modifier for audio-only (telephonic) telehealth. No additional or inferred claims are made beyond what is provided in the sources.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.9,
+          "reasoning": "The answer directly identifies a specific rate code (4012) for FQHCs to bill audio-only telehealth and stays on topic. It is relevant and provides useful billing detail (CPT code and modifier). However, the query is phrased in plural ('rate codes'), and the answer lists only one rate code and repeats itself, leaving potential scenarios (e.g., on-site vs. off-site or other applicable codes) unaddressed.",
+          "missing_aspects": [
+            "Whether any other rate codes apply (e.g., on-site vs. off-site distinctions)",
+            "Clarification of payer or jurisdiction context (e.g., state Medicaid specifics)",
+            "Avoiding duplicate statements"
+          ]
+        },
+        "citation_quality": {
+          "score": 0.35,
+          "reasoning": "The cited doc IDs appear to correspond to available documents, but the citations have multiple issues: incorrect format (uses an em dash instead of the required separator and not strictly [doc_id:page]), missing .pdf in doc IDs compared to available chunk IDs, and unverified page accuracy. While the factual claim is cited, the citation formatting and exact identifiers do not match the expected standard.",
+          "issues": [
+            "Incorrect citation format: used an em dash instead of the required separator and not strictly [<doc_id:page>] or [<doc_id:page> \u0014 <date>].",
+            "Doc IDs do not match available chunk IDs (missing .pdf suffix).",
+            "Page numbers cannot be verified against available chunks (pages are unspecified).",
+            "Date formatting not per the specified pattern and separator."
+          ]
+        },
+        "completeness": {
+          "score": 1.0,
+          "reasoning": "The answer directly provides the exact billing guidance from the relevant chunks: FQHCs should use off-site rate code 4012 with CPT 99429 and the GQ modifier for audio-only telehealth. It includes all key elements (rate code, CPT code, modifier, and audio-only specification) and aligns with the provided context.",
+          "missing_info": []
+        }
+      },
+      "overall_score": 0.845,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_5": {
+      "query": "Give me a chronological list of the commissioners and what year they first appeared in the medicaid updates.",
+      "answer": "- Insufficient grounded evidence in the provided documents to answer.\n- Missing information: commissioner names and the year they first appeared; excerpts only show \"Commissioner\" [mu_no02_feb25_pr.pdf:2] and \"Acting Commissioner\" [mu_no1_jan23_speced_pr.pdf:2], and the only named individual is \"Amir Bassiri\" \"Medicaid Director\" [mu_no02_feb25_pr.pdf:2], not the Commissioner.",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "All statements are directly supported by the provided chunks. The chunks show only the titles 'Commissioner' or 'Acting Commissioner' without naming the Commissioner, while naming 'Amir Bassiri' as 'Medicaid Director.' There is no information about commissioner names or the years they first appeared, so the conclusion that the evidence is insufficient is justified. The cited documents match the content summarized.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.35,
+          "reasoning": "The answer stays on topic and explains that the provided documents lack sufficient information to compile the requested chronological list. However, it does not provide any part of the list itself and therefore does not directly address the main question. It is relevant in acknowledging the limitation but incomplete for the user's request.",
+          "missing_aspects": [
+            "Chronological list of commissioners",
+            "Years they first appeared in Medicaid updates",
+            "Clarification of what counts as 'Medicaid updates' and scope of documents",
+            "Any names of commissioners derived from the source set"
+          ]
+        },
+        "citation_quality": {
+          "score": 0.8,
+          "reasoning": "Citations use the accepted [doc_id:page] format and reference documents that exist in the available chunks. Each factual claim in the answer is tied to a citation. However, the available chunk list does not confirm specific pages (listed as page=?), so the cited page number ':2' cannot be verified against the provided chunks. Dates were not included, but they are optional per the expected format.",
+          "issues": [
+            "Cited page numbers (':2') cannot be verified because available chunks do not provide specific pages (page=?).",
+            "No dates included in citations (optional per format, but could improve completeness)."
+          ]
+        },
+        "completeness": {
+          "score": 0.9,
+          "reasoning": "The answer correctly identifies that the provided chunks do not include commissioner names or years, notes only the presence of generic titles ('Commissioner' and 'Acting Commissioner'), and points out that the only named individual is the Medicaid Director, not the Commissioner. It explicitly acknowledges insufficient evidence, which is appropriate given the context. Minor improvements could include explicitly stating that no chronological list can be formed and noting that multiple chunks repeat the same limited information.",
+          "missing_info": [
+            "Names of the Commissioners",
+            "Year each Commissioner first appeared in the Medicaid Update",
+            "Any explicit date or issue information tied to the 'Commissioner' or 'Acting Commissioner' titles in the chunks"
+          ]
+        }
+      },
+      "overall_score": 0.778,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_6": {
+      "query": "What are the requirements for appointment scheduling in the medicaid model contract for urgent care?",
+      "answer": "- \"New York State routinely completes surveillance activities to evaluate compliance with the following appointment availability standards, (Medicaid Model Contract 15.2, Appointment Availability Standards): • For urgent care: within twenty-four (24) hours of request.\" [mu_no07_jun19_pr.pdf:9]\n- \"Please Note: Providers are required to schedule appointments in accordance with appointment and availability standards noted above to be determined compliant with access to care requirements when contacted by an MMC Plan member.\" [mu_no07_jun19_pr.pdf:9]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "Both statements in the answer are directly supported by the provided source chunks from mu_no07_jun19_pr.pdf. Chunk 5 explicitly states the urgent care appointment availability requirement (within 24 hours) and references Medicaid Model Contract 15.2. Chunk 3 clearly notes that providers must schedule appointments in accordance with these standards to be compliant when contacted by an MMC Plan member. The citations match the content.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 1.0,
+          "reasoning": "The answer directly states the urgent care appointment standard from the Medicaid Model Contract (within 24 hours of request) and notes that providers must schedule accordingly to meet access requirements. It stays on topic and is complete for the specific query.",
+          "missing_aspects": []
+        },
+        "citation_quality": {
+          "score": 0.9,
+          "reasoning": "Citations follow the expected format [doc_id:page], the cited document (mu_no07_jun19_pr.pdf) is present in the available chunks, and each factual/quoted statement is properly cited. The only minor concern is that page accuracy cannot be independently verified from the provided chunks, and the optional date field was not included.",
+          "issues": [
+            "Page number accuracy cannot be verified from the available chunks",
+            "Optional date not included (allowed by the format)"
+          ]
+        },
+        "completeness": {
+          "score": 1.0,
+          "reasoning": "The answer correctly and completely uses the relevant context: it states the urgent care appointment availability standard (within 24 hours of request) from Medicaid Model Contract 15.2 and includes the compliance note that providers must schedule in accordance with these standards when contacted by an MMC Plan member. Other provided chunks are not relevant to the query.",
+          "missing_info": []
+        }
+      },
+      "overall_score": 0.98,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_7": {
+      "query": "When did the pharmacy carve out occur?",
+      "answer": "- \"This article provides\ninformation regarding this two-year delay and reiterates important policies the NYS Department of Health\n(Department) will continue implementing as well as promoting in preparation for the April 1, 2023 pharmacy\ncarve-out implementation date.\" [mu_no06_may21_pr.pdf:1]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "The answer directly quotes the source text from chunk 5, which explicitly states the pharmacy carve-out implementation date as April 1, 2023. There are no additional claims beyond what is in the chunk, and the citation matches the content.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.9,
+          "reasoning": "The answer provides the specific date, April 1, 2023, which directly addresses the question about when the pharmacy carve-out occurred. It stays on topic but includes some extra contextual information. The wording indicates an implementation date, which strongly implies occurrence, though it doesn't explicitly confirm completion.",
+          "missing_aspects": [
+            "Explicit confirmation that the carve-out actually occurred on April 1, 2023 (as opposed to being planned for that date)"
+          ]
+        },
+        "citation_quality": {
+          "score": 0.9,
+          "reasoning": "The citation is correctly formatted according to the expected style and references an available document ID. The single citation plausibly supports the sentence's claims about the two-year delay and the April 1, 2023 pharmacy carve-out. However, the page number cannot be verified from the provided chunk metadata, which lists the page as unknown.",
+          "issues": [
+            "Page number cannot be verified from available chunks",
+            "Single citation must cover multiple claims; assumed sufficient without page verification"
+          ]
+        },
+        "completeness": {
+          "score": 1.0,
+          "reasoning": "The answer correctly identifies the pharmacy carve-out implementation date as April 1, 2023, directly using the only substantive detail provided in the context. No additional relevant details are present in the other chunks beyond repeated titles, so the response is complete for the query.",
+          "missing_info": []
+        }
+      },
+      "overall_score": 0.955,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_8": {
+      "query": "What are the key components of the SCN program in the NYHER Waiver?",
+      "answer": "- \"The SCN program is part of the 1115 New York Health Equity Reform Waiver.\" [mu_no02_feb25_pr.pdf:2 — ]\n- \"SCNs will help address health disparities and social needs by connecting NYS Medicaid members to nutritional services, housing supports, transportation, and other social services that can impact the health of an individual.\" [mu_no02_feb25_pr.pdf:3 — ]\n- \"SCN referral workflow attestations will transition to the NCQA PCMH application/renewal system, after which attestations will no longer be collected directly by the NYS DOH via survey.\" [mu_no05_may25_pr.pdf:5 — ]\n- \"Questions related to SCNs should be directed to NYHER@health.ny.gov.\" [mu_no02_feb25_pr.pdf:3 — ]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "All four statements in the answer are directly supported by the provided source chunks. The claim that the SCN program is part of the 1115 New York Health Equity Reform Waiver is explicitly stated in Chunk 5. The description of SCNs addressing health disparities by connecting Medicaid members to specific social services is verbatim from Chunk 1. The detail about SCN referral workflow attestations transitioning to the NCQA PCMH system is verbatim from Chunk 2. Finally, the contact information directing questions to NYHER@health.ny.gov is explicitly given in Chunks 3 and 4. There are no additional or inferred details beyond what is present in the chunks.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.34,
+          "reasoning": "The answer stays broadly on topic and mentions the SCN program's purpose within the NYHER waiver, but it does not identify or list the key components of the SCN program. It includes process and contact information that is not directly responsive to 'key components.' Overall, it lacks a comprehensive delineation of the SCN program's core elements.",
+          "missing_aspects": [
+            "Specific components such as governance structure and lead entities",
+            "Integration and coordination with community-based organizations (CBOs)",
+            "Health IT/data infrastructure for SDOH screening and closed-loop referrals",
+            "Referral management workflows and care navigation processes",
+            "Reporting, quality/performance metrics, and accountability mechanisms",
+            "Workforce development and capacity building",
+            "Financing/payment model and alignment with Medicaid/VBP",
+            "Regional coverage and network design requirements",
+            "Privacy, compliance, and data-sharing standards"
+          ]
+        },
+        "citation_quality": {
+          "score": 0.6,
+          "reasoning": "All statements include citations and the doc IDs match available documents, but the citation format is incorrect (uses an em dash instead of the required separator or no date) and page numbers cannot be verified against the provided chunks. Without confirmed page references, accuracy of page citations is uncertain.",
+          "issues": [
+            "Citation format does not match expected pattern; uses '—' instead of the required separator or omitting date cleanly",
+            "Dates are missing where the format could include them",
+            "Page numbers cannot be verified because available chunks list pages as '?'",
+            "Accuracy of page references is uncertain due to lack of page information in available chunks"
+          ]
+        },
+        "completeness": {
+          "score": 1.0,
+          "reasoning": "The answer employs all relevant points from the provided context: it identifies that SCN is part of the 1115 NYHER Waiver, explains SCNs' role in addressing health disparities by connecting Medicaid members to key social services, notes the transition of referral workflow attestations to the NCQA PCMH system, and provides the official contact for SCN inquiries. This fully reflects the available context.",
+          "missing_info": []
+        }
+      },
+      "overall_score": 0.755,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_9": {
+      "query": "What constitutes RRP referral requirements?",
+      "answer": "- \"The RRP may restrict the NYS Medicaid member to care provided by, or referred by, a primary care provider, inpatient hospital, and/or primary pharmacy.\" [mu_no03_mar25 (2).pdf:1]\n- \"Medical services should be provided by or coordinated by the designated RRP provider.\" [mu_no06_jun25_pr.pdf:3]\n- \"The RRP may restrict the NYS Medicaid member to care provided or referred by a primary care provider (PCP), inpatient hospital, and/or primary pharmacy.\" [mu_no06_jun25_pr.pdf:1]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "All statements in the answer are directly supported by the provided source chunks. The first and third claims about RRP restricting members to care provided or referred by a PCP, inpatient hospital, and/or primary pharmacy match Chunk 1/2 and Chunk 3 exactly. The second claim that medical services should be provided or coordinated by the designated RRP provider is exactly supported by Chunk 5. There are no extra details, inferences, or discrepancies.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.88,
+          "reasoning": "The answer stays on topic and directly addresses the core of RRP referral requirements: services must be provided by or referred/coordinated through the designated RRP provider(s), specifically the PCP, inpatient hospital, and/or primary pharmacy. It cites consistent statements from relevant documents. However, it lacks detail on any exceptions, operational processes, or scope (e.g., emergency services, specialist care).",
+          "missing_aspects": [
+            "Whether referrals are required for all service types or if there are exceptions (e.g., emergency care)",
+            "Details on the referral process and documentation requirements",
+            "Clarification on how specialist referrals are handled",
+            "Any prior authorization interplay with RRP referrals",
+            "Scope nuances (e.g., behavioral health, lab/imaging services)"
+          ]
+        },
+        "citation_quality": {
+          "score": 0.85,
+          "reasoning": "Citations use the expected [doc_id:page] format and refer to documents that exist in the available chunks. Each factual statement has a citation. However, the exact page numbers cannot be verified from the provided chunk metadata (pages are unspecified), so page-level accuracy cannot be confirmed.",
+          "issues": [
+            "Page numbers (e.g., :1, :3) cannot be verified from available chunks",
+            "Cannot confirm that quoted text appears on the cited pages"
+          ]
+        },
+        "completeness": {
+          "score": 1.0,
+          "reasoning": "The answer captures the core referral requirements: RRP may restrict members to care provided or referred by specific providers (PCP, inpatient hospital, primary pharmacy) and that medical services should be provided or coordinated by the designated RRP provider. It uses the relevant details from the available context and includes critical nuances about 'provided by or referred by' and coordination.",
+          "missing_info": []
+        }
+      },
+      "overall_score": 0.94,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_10": {
+      "query": "what are the requirements for a referral for enrollment in the childrens waiver?",
+      "answer": "- \"To obtain a Referral Packet, which is used to collect information about the child’s medical history and includes consent forms, instructions, and general information about children’s HCBS, providers and individuals should call C-YES at: 1-833-333-CYES (1-833-333-2937) or toll-free at 1-888-329-1541.\" [mu_no04_mar19_pr.pdf:8 — ]\n- \"*To access HCBS, NYS must also determine that there is capacity to serve the child and the child must be enrolled in Medicaid.\" [mu_no04_mar19_pr.pdf:8 — ]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "Both statements in the answer are directly supported by the provided source chunks. The instruction to call C-YES to obtain a Referral Packet, including the description of the packet and the phone numbers, matches Chunk 5. The requirement that NYS must determine capacity to serve the child and that the child must be enrolled in Medicaid to access HCBS matches Chunk 2. There are no additional claims beyond what is stated in the chunks.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.55,
+          "reasoning": "The answer is on topic and mentions two relevant points (how to obtain a referral packet and two conditions: capacity and Medicaid enrollment). However, it does not comprehensively list the requirements for a referral for Children's Waiver enrollment. Key eligibility and documentation criteria, who can refer, and assessment requirements are missing.",
+          "missing_aspects": [
+            "Eligibility criteria (age range, NY residency)",
+            "Qualifying target populations/diagnoses",
+            "Functional/Level of Care or HCBS eligibility criteria (risk of institutionalization)",
+            "Who can submit a referral (e.g., C-YES, Health Homes, providers, families)",
+            "Required documentation and consent forms included in the referral",
+            "Assessment process and tools used (e.g., HCBS eligibility determination)",
+            "Whether Medicaid pending is acceptable and coordination with Managed Care Plans",
+            "Any required timelines or capacity waitlist procedures",
+            "Geographic/service capacity considerations beyond general 'capacity to serve'"
+          ]
+        },
+        "citation_quality": {
+          "score": 0.6,
+          "reasoning": "Both statements are cited to the correct document ID and each factual claim is accompanied by a citation. However, the citation format does not match the expected patterns: the brackets include an em dash placeholder instead of either just [doc_id:page] or [doc_id:page \u0014 date]. The date is missing and the wrong separator is used. While the document ID exists in the available chunks, the specific page (8) cannot be verified from the provided chunk list.",
+          "issues": [
+            "Citations not in expected format (uses '—' instead of either no date or the specified separator).",
+            "Date missing or improperly formatted.",
+            "Cannot verify that page 8 exists from the available chunk metadata.",
+            "Superfluous trailing characters inside the citation brackets."
+          ]
+        },
+        "completeness": {
+          "score": 0.9,
+          "reasoning": "The answer uses the key relevant details: it notes that NYS must determine capacity and that the child must be enrolled in Medicaid to access HCBS, and provides the C-YES contact numbers to obtain the Referral Packet with consent forms and instructions. This addresses the practical referral step and core eligibility requirements present in the provided context. It slightly misses the nuance that the referenced referral process applies specifically to children not enrolled in Medicaid.",
+          "missing_info": [
+            "Explicitly stating that the C-YES referral packet process described is for referring a child who is not enrolled in Medicaid"
+          ]
+        }
+      },
+      "overall_score": 0.787,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    },
+    "test_id_11": {
+      "query": "What are REC services offered to NYS providers?",
+      "answer": "- \"NYS RECs offer free assistance for all practices and providers located within New York.\" [mu_no04_mar19_pr.pdf:11]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "The answer states that 'NYS RECs offer free assistance for all practices and providers located within New York.' This exact statement is directly supported by multiple source chunks, each containing the same phrasing. The citation provided matches content found in chunk 5, and there are no additional claims, dates, or numbers introduced that would require further verification.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.4,
+          "reasoning": "The answer is on topic but only states that NYS RECs offer 'free assistance' without specifying what the REC services actually are. It does not detail the types of support or programs provided to NYS providers.",
+          "missing_aspects": [
+            "Specific services offered (e.g., EHR adoption support, Meaningful Use/Promoting Interoperability assistance)",
+            "Technical assistance and training",
+            "Workflow redesign and practice transformation",
+            "Privacy and security guidance",
+            "Vendor selection and implementation support",
+            "Quality reporting and data analytics support",
+            "Ongoing support and troubleshooting"
+          ]
+        },
+        "citation_quality": {
+          "score": 0.9,
+          "reasoning": "The citation is properly formatted in the accepted [doc_id:page] style and references an available document (mu_no04_mar19_pr.pdf). The factual claim is accompanied by a citation. However, the page number (11) cannot be verified against the provided chunk metadata, which lists pages as unknown (page=?), so page accuracy cannot be confirmed.",
+          "issues": [
+            "Page number 11 cannot be validated against the available chunk metadata (page=?)."
+          ]
+        },
+        "completeness": {
+          "score": 1.0,
+          "reasoning": "The answer fully reflects the only relevant information provided in the available context: that NYS RECs offer free assistance to all practices and providers located within New York. There are no additional details in the chunks to include.",
+          "missing_info": []
+        }
+      },
+      "overall_score": 0.83,
+      "weights_used": {
+        "faithfulness": 0.35,
+        "answer_relevance": 0.25,
+        "citation_quality": 0.2,
+        "completeness": 0.2
+      }
+    }
+  },
+  "summary": {
+    "faithfulness": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "count": 11
+    },
+    "answer_relevance": {
+      "mean": 0.752,
+      "min": 0.34,
+      "max": 1.0,
+      "count": 11
+    },
+    "citation_quality": {
+      "mean": 0.755,
+      "min": 0.35,
+      "max": 0.9,
+      "count": 11
+    },
+    "completeness": {
+      "mean": 0.973,
+      "min": 0.9,
+      "max": 1.0,
+      "count": 11
+    },
+    "overall": {
+      "mean": 0.883,
+      "min": 0.755,
+      "max": 0.98,
+      "count": 11
+    }
+  }
+}

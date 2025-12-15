@@ -1,0 +1,2 @@
+version_id,status,chunking_method,chunking_params,top_k,rerank,alpha,llm_model,doc_accuracy,page_accuracy,total_tests,llm_faithfulness_mean,llm_answer_relevance_mean,llm_correctness_mean,llm_overall_mean,error
+exp_001_fix_size_k5_rerank_a0.5_gpt-5,success,fix_size,"{""max_chars"": 2000, ""overlap"": 250}",5,True,0.5,gpt-5,0.636,0.545,11,0.964,0.874,0.844,0.889,

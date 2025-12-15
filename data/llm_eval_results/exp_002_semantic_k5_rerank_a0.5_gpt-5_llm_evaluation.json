@@ -1,0 +1,319 @@
+{
+  "metadata": {
+    "test_results_file": "data/test_results/exp_002_semantic_k5_rerank_a0.5_gpt-5.json",
+    "ground_truth_file": "data/testing_queries/testing_query.json",
+    "evaluator_model": "gpt-5",
+    "total_tests": 11
+  },
+  "results": {
+    "test_id_1": {
+      "query": "When did redetrmination begin for the COVID-19 Public Health Emergency unwind in New York State",
+      "answer": "- \"The Consolidated Appropriations Act of 2023 required states to begin the process of redetermining Medicaid eligibility for its members, which New York State (NYS) began in April 2023.\" [mu_no02_feb25_pr.pdf:3]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "The answer exactly matches the wording in the provided source (Chunk 2), stating that the Consolidated Appropriations Act of 2023 required states to begin redeterminations and that New York State began in April 2023. No additional or inferred claims were made beyond what is directly supported.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 1.0,
+          "reasoning": "The answer directly and clearly states that New York State began Medicaid redeterminations in April 2023, which fully addresses the query about when the process started during the PHE unwind. It stays on topic and avoids irrelevant details.",
+          "missing_aspects": []
+        }
+      },
+      "overall_score": 1.0,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_2": {
+      "query": "When did the public health emergency end?",
+      "answer": "- \"This guidance is intended to clarify the New York State (NYS) Medicaid program telehealth policy, including use of audio-only technology, following the federally declared Coronavirus Disease 2019 (COVID-19) Public Health Emergency (PHE), which ends on May 11, 2023.\" [mu_no3_feb23_speced_pr.pdf:1 — February 2023]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "The answer directly quotes Source Chunk 2, which explicitly states that the federally declared COVID-19 Public Health Emergency ends on May 11, 2023. All details in the answer, including the context about telehealth guidance and the exact end date, are verbatim from the provided source.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.9,
+          "reasoning": "The answer directly provides the end date—May 11, 2023—and references the federally declared COVID-19 Public Health Emergency, which aligns with the likely intent of the query. It stays on topic but includes some additional context about NYS Medicaid telehealth policy that is not necessary to answer the question.",
+          "missing_aspects": [
+            "Explicit clarification that the date refers to the federal COVID-19 Public Health Emergency (if the query intended a different PHE)."
+          ]
+        }
+      },
+      "overall_score": 0.96,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_3": {
+      "query": "When submitting a claim for Brixandi, how many units should be indicated on the claim?",
+      "answer": "- \"Enter a value of “1” for all BrixadiTM claims.\" [mu_no4_apr24_pr.pdf:5]\n- \"Please note: When completing sections pertaining to National Drug Code (NDC), all formulations of BrixadiTM must be submitted with a value of “1” as the HCPCS unit quantity and the volumetric quantity administered in milliliters.\" [mu_no4_apr24_pr.pdf:4]\n- \"Effective April 1, 2024, for New York State (NYS) Medicaid fee-for-service (FFS), practitioners must submit a claim for BrixadiTM with a unit of “1” when the drug is administered in a medical office.\" [mu_no4_apr24_pr.pdf:3,4 — 04/01/2024]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "All three statements are directly supported by the provided source chunks from mu_no4_apr24_pr.pdf. Chunk 1 explicitly states to enter a value of '1' for all Brixadi claims. Chunk 2 confirms that all formulations must use '1' as the HCPCS unit quantity and include the volumetric quantity in milliliters. Chunk 4 specifies that, effective April 1, 2024, NYS Medicaid FFS claims for Brixadi administered in a medical office must use a unit of '1'. The citations align with the document content and the date is accurately reflected.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 1.0,
+          "reasoning": "The answer directly states that claims for Brixadi should indicate a unit of \"1\" and reinforces this across all formulations and contexts, including HCPCS unit quantity. It stays on topic and fully answers the question.",
+          "missing_aspects": []
+        }
+      },
+      "overall_score": 1.0,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_4": {
+      "query": "What rate codes should FQHCs use to bill for audio only telehealth?",
+      "answer": "- \"FQHCs should bill the off-site rate code “4012” with CPT code “99429” appended with the GQ modifier to indicate the service was provided via audio-only (telephonic) telehealth.\" [mu_no13_nov21_pr.pdf:6 — Nov 2021]\n- \"FQHCs should bill the off-site rate code “4012” with CPT code “99429” appended with the GQ modifier to indicate the service was provided via audio-only (telephonic) telehealth.\" [mu_no2_feb22_pr.pdf:6 — Feb 2022]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "Both statements in the answer are directly supported by the provided source chunks. Chunk 1 (mu_no13_nov21_pr.pdf) explicitly states that FQHCs should bill the off-site rate code 4012 with CPT code 99429 appended with the GQ modifier for audio-only (telephonic) telehealth. Chunk 2 (mu_no2_feb22_pr.pdf) repeats the same guidance. The citations align with the document names and content, and all details (rate code 4012, CPT 99429, GQ modifier, audio-only telehealth) are exact matches.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.92,
+          "reasoning": "The answer directly addresses the question by specifying the rate code (4012) FQHCs should use for audio-only telehealth and adds relevant billing details (CPT 99429 with GQ modifier). It stays on topic and is clear. Minor gaps include that it only provides one rate code without clarifying if alternatives exist (e.g., on-site vs. off-site scenarios) or noting payer/state-specific variability.",
+          "missing_aspects": [
+            "Whether any other FQHC rate codes apply (e.g., on-site vs off-site distinctions)",
+            "Payer or state-specific applicability and potential variation",
+            "Any date-bound or policy change caveats beyond the cited periods"
+          ]
+        }
+      },
+      "overall_score": 0.968,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_5": {
+      "query": "Give me a chronological list of the commissioners and what year they first appeared in the medicaid updates.",
+      "answer": "- \"Acting Commissioner\\nNew York State\\nDepartment of Health\\nAmir Bassiri\" [mu_no14_dec22_pr.pdf:2] — Insufficient grounded evidence in the provided documents to answer. Missing explicit publication year/date to determine the year of first appearance and any other commissioners' first appearances.\n- \"Acting Commissioner\\nNew York State\\nDepartment of Health\\nAmir Bassiri\" [mu_no1_jan23_speced_pr.pdf:2] — Missing explicit publication year/date in the quoted lines.\n- \"Acting Commissioner\\nNew York State\\nDepartment of Health\\nAmir Bassiri\" [mu_no2_jan23_pr.pdf:2] — Missing explicit publication year/date in the quoted lines.\n- \"Commissioner\\nNew York State\\nDepartment of Health\\nAmir Bassiri\" [mu_no03_mar25_pr (1).pdf:2] — Missing explicit publication year/date in the quoted lines.\n- \"Commissioner\\nNew York State\\nDepartment of Health\\nAmir Bassiri\" [mu_no05_may25_pr.pdf:2] — Missing explicit publication year/date in the quoted lines.",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "All quoted lines about 'Acting Commissioner' or 'Commissioner' Amir Bassiri match the provided chunks exactly. The statement that explicit publication year/date is missing in the quoted lines is supported by the chunks, which only show titles and names without dates. The answer does not introduce any dates or other commissioners beyond what is in the chunks and correctly notes the insufficiency to determine first appearance years from the quoted text.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.3,
+          "reasoning": "The answer is on topic but does not provide a chronological list of commissioners with the year they first appeared. It only references one commissioner (Amir Bassiri) and repeatedly notes missing publication dates, without extracting or inferring the years from the documents. It lacks the comprehensive list requested and does not present the information in the requested chronological format.",
+          "missing_aspects": [
+            "Chronological list of all commissioners",
+            "Year of first appearance for each commissioner",
+            "Clear extraction of publication dates from the Medicaid Updates",
+            "Inclusion of commissioners other than Amir Bassiri",
+            "A structured, complete answer rather than notes about missing evidence"
+          ]
+        }
+      },
+      "overall_score": 0.72,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_6": {
+      "query": "What are the requirements for appointment scheduling in the medicaid model contract for urgent care?",
+      "answer": "- \"For urgent care: within twenty-four (24) hours of request.\" [mu_no07_jun19_pr.pdf:9]\n- \"Please Note: Providers are required to schedule appointments in accordance with appointment and availability standards noted above to be determined compliant with access to care requirements when contacted by an MMC Plan member.\" [mu_no07_jun19_pr.pdf:9]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "Both statements in the answer are directly supported by the provided source chunks. Chunk 1 explicitly states the urgent care appointment standard is within 24 hours of request, and Chunk 2 contains the note about providers being required to schedule appointments according to the standards to be compliant when contacted by an MMC Plan member. The citations align with the document referenced in the chunks.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.9,
+          "reasoning": "The answer directly states the key requirement for urgent care scheduling (within 24 hours of request) and notes provider compliance with appointment standards. It stays on topic and is mostly complete for the specific urgent care scheduling question.",
+          "missing_aspects": [
+            "Any additional urgent care-related requirements in the model contract (e.g., after-hours access or triage expectations, if specified)",
+            "Clarification on whether the 24-hour standard applies seven days a week, including weekends and holidays",
+            "Definition or scope of 'urgent care' as used in the contract, if relevant"
+          ]
+        }
+      },
+      "overall_score": 0.96,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_7": {
+      "query": "When did the pharmacy carve out occur?",
+      "answer": "- \"Medicaid Pharmacy Carve-Out: Delayed to April 1, 2023\" [mu_no06_may21_pr.pdf:1 — May 2021]\n- \"has been delayed until April 1, 2023.\" [mu_no06_may21_pr.pdf:1 — May 2021]\n- \"preparation for the April 1, 2023 pharmacy carve-out implementation date.\" [mu_no06_may21_pr.pdf:1 — May 2021]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "All three quoted statements in the answer are directly supported by Chunk 1 from the May 2021 document. The heading 'Medicaid Pharmacy Carve-Out: Delayed to April 1, 2023,' the sentence stating it 'has been delayed until April 1, 2023,' and the phrase about 'preparation for the April 1, 2023 pharmacy carve-out implementation date' all appear verbatim in the provided source chunk.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.88,
+          "reasoning": "The answer provides the specific date (April 1, 2023) associated with the pharmacy carve-out and stays on topic. However, it phrases the date as a delay/implementation date rather than explicitly confirming that the carve-out did occur on that date, and it lacks jurisdictional context.",
+          "missing_aspects": [
+            "Explicit confirmation that the carve-out actually occurred on April 1, 2023",
+            "Jurisdiction/context (e.g., Medicaid, and which state if applicable)",
+            "Any subsequent changes or updates post-May 2021"
+          ]
+        }
+      },
+      "overall_score": 0.952,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_8": {
+      "query": "What are the key components of the SCN program in the NYHER Waiver?",
+      "answer": "- \"The SCN program is part of the 1115 New York Health Equity Reform Waiver.\" [mu_no02_feb25_pr.pdf:2]\n- \"SCNs will help address health\ndisparities and social needs by connecting NYS Medicaid members to nutritional services, housing supports,\ntransportation, and other social services that can impact the health of an individual.\" [mu_no02_feb25_pr.pdf:3]\n- \"SCNs have been established via the NYS DOH 1115 Waiver Amendment, “New York Health Equity Reform”\n(NYHER).\" [mu_no11_oct24_pr.pdf:11]\n- \"SCNs are developing networks of community-based organizations to deliver social care\nservices to eligible NYS Medicaid members.\" [mu_no11_oct24_pr.pdf:11]\n- \"• Questions regarding SCNs should be directed to NYHER@health.ny.gov.\" [mu_no11_oct24_pr.pdf:12]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "Every statement in the answer is directly quoted from and fully supported by the provided source chunks. Each citation accurately reflects the content of the corresponding chunk, with exact wording and details matching the sources. No additional or inferred information beyond the chunks is included.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.6,
+          "reasoning": "The answer is partially relevant. It identifies that SCNs are part of the NYHER waiver, aim to address social needs, and develop CBO networks—elements related to program goals and structure. However, it does not explicitly outline the 'key components' of the SCN program and includes an irrelevant contact line. The response lacks detail on operational components such as governance, funding, data/HIT infrastructure, screening/referral mechanisms, payment models, eligibility, and performance metrics.",
+          "missing_aspects": [
+            "Specific operational components (e.g., governance and oversight structure)",
+            "Funding and payment/incentive models",
+            "Health IT/data sharing requirements and platforms",
+            "Screening and referral processes and tools",
+            "Eligibility criteria and member engagement components",
+            "Collaboration with MCOs and providers",
+            "Performance metrics, quality measures, and reporting",
+            "Core service categories and standardized offerings",
+            "Workforce elements (e.g., navigators, CHWs) and capacity-building"
+          ]
+        }
+      },
+      "overall_score": 0.84,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_9": {
+      "query": "What constitutes RRP referral requirements?",
+      "answer": "- \"The RRP may restrict the NYS Medicaid member to care provided by, or referred by, a primary care provider, inpatient hospital, and/or primary pharmacy.\" [mu_no03_mar25_pr.pdf:7]\n- \"Medical services should be provided by or coordinated by the designated RRP provider.\" [mu_no06_jun25_pr.pdf:3]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 1.0,
+          "reasoning": "Both statements in the answer are directly supported by the provided source chunks. The first statement matches the wording in chunks 3, 4, and 5 from mu_no03_mar25_pr.pdf. The second statement is exactly supported by chunk 1 from mu_no06_jun25_pr.pdf.",
+          "unsupported_claims": []
+        },
+        "answer_relevance": {
+          "score": 0.85,
+          "reasoning": "The answer directly addresses RRP referral requirements by stating that care must be provided by or referred by designated RRP providers and coordinated by the RRP provider. It stays on topic and captures the core requirement. However, it lacks detail on exceptions, processes, and service-specific nuances, so it is not fully comprehensive.",
+          "missing_aspects": [
+            "Exceptions where referrals may not be required (e.g., emergency services, family planning)",
+            "Specific services that require referrals versus those that do not",
+            "Referral process details (how referrals are obtained and documented)",
+            "Impact on out-of-network or specialist access under RRP",
+            "Any prior authorization interplay with referrals",
+            "Pharmacy-specific referral or coordination requirements beyond designation"
+          ]
+        }
+      },
+      "overall_score": 0.94,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_10": {
+      "query": "what are the requirements for a referral for enrollment in the childrens waiver?",
+      "answer": "- \"Referring a Child who is not Enrolled in Medicaid for HCBS Eligibility Determination\" [mu_no04_mar19_pr.pdf:8]\n- \"To obtain a Referral Packet, which is used to collect information about the child’s medical history and includes consent forms, instructions, and general information about children’s HCBS, providers and individuals should call C-YES at: 1-833-333-CYES (1-833-333-2937) or toll-free at 1-888-329-1541.\" [mu_no04_mar19_pr.pdf:8]\n- \"Upon receipt of a complete Referral Packet, C-YES will: • send a Registered Nurse to the child’s home or other agreed-upon location to conduct an HCBS eligibility determination; • provide Medicaid application assistance to children who are determined eligible for HCBS*; • submit Medicaid applications, HCBS eligibility determination outcome and support documents, and capacity updates directly to the Local Department of Social Service (LDSS); • develop a person-centered HCBS Plan of Care (POC); and • provide education about Health Home care management. *To access HCBS, NYS must also determine that there is capacity to serve the child and the child must be enrolled in Medicaid.\" [mu_no04_mar19_pr.pdf:8]\n- \"Written consent is required.\" [mu_no12_nov24_pr.pdf:3]\n- \"The letter also details the referral process.\" [mu_no8_apr23_pr.pdf:8]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 0.9,
+          "reasoning": "All quoted statements in the answer are directly supported by the provided source chunks. The header about referring a child not enrolled in Medicaid, the details about obtaining a Referral Packet and the C-YES process, the statement that written consent is required, and the note that the letter details the referral process all appear verbatim in the chunks. The only minor issue is that the specific page numbers cited (e.g., :8, :3) cannot be verified from the provided chunks, which list page numbers as unknown.",
+          "unsupported_claims": [
+            "The specific page numbers in the citations: [mu_no04_mar19_pr.pdf:8]",
+            "[mu_no12_nov24_pr.pdf:3]",
+            "[mu_no8_apr23_pr.pdf:8]"
+          ]
+        },
+        "answer_relevance": {
+          "score": 0.68,
+          "reasoning": "The answer is on topic and provides some relevant elements (referral packet, consent requirement, C-YES contact and process, Medicaid/capacity note). However, it focuses on process steps rather than clearly stating the specific requirements for making a referral. It lacks detail on eligibility prerequisites, who can refer, and what documentation is required, so it only partially addresses the query.",
+          "missing_aspects": [
+            "Specific eligibility prerequisites for referral (e.g., age, residency, functional/clinical criteria, risk/level of care)",
+            "Who can initiate a referral (parents/guardians, providers, schools, etc.)",
+            "Documentation required in the referral (medical records, proof of identity/residence, assessments)",
+            "Differences in referral requirements for children already enrolled in Medicaid vs. not enrolled",
+            "Details on consent requirements (who signs, scope, HIPAA releases)",
+            "Where and how the referral packet is submitted and timelines",
+            "Any requirement for or linkage to Health Home care management",
+            "Capacity considerations and how they affect referral acceptance"
+          ]
+        }
+      },
+      "overall_score": 0.812,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    },
+    "test_id_11": {
+      "query": "What are REC services offered to NYS providers?",
+      "answer": "- \"NYS RECs offer free support to help providers achieve Meaningful Use of CEHRT.\" [mu_no12_dec19_pr.pdf:6]\n- \"• Answers to questions regarding the program and requirements\" [mu_no12_dec19_pr.pdf:6]\n- \"• Assistance on selecting and using CEHRT\" [mu_no12_dec19_pr.pdf:6]\n- \"• Help meeting program objectives\" [mu_no12_dec19_pr.pdf:6]",
+      "evaluations": {
+        "faithfulness": {
+          "score": 0.9,
+          "reasoning": "All listed REC services (free support to achieve Meaningful Use of CEHRT; answers to program questions; assistance selecting/using CEHRT; help meeting program objectives) are directly supported by the provided chunks, especially Chunk 5 from mu_no12_dec19_pr.pdf. The only minor issue is the inclusion of a specific page number (6) in the citations, which cannot be verified from the chunks since the page is unspecified.",
+          "unsupported_claims": [
+            "The specific page number [mu_no12_dec19_pr.pdf:6] for each cited statement (page 6 is not verifiable from the provided chunks)."
+          ]
+        },
+        "answer_relevance": {
+          "score": 0.88,
+          "reasoning": "The answer directly addresses the question by listing REC services offered to NYS providers and stays on topic. It identifies key support areas such as CEHRT selection/use, program questions, and meeting objectives. However, it may not be fully comprehensive, as REC services often include additional supports not explicitly mentioned.",
+          "missing_aspects": [
+            "Training and workflow optimization support",
+            "Privacy and security/SRA assistance",
+            "Reporting and attestation support (e.g., Meaningful Use attestation)",
+            "Audit preparation support",
+            "Ongoing performance monitoring/quality improvement"
+          ]
+        }
+      },
+      "overall_score": 0.892,
+      "weights_used": {
+        "faithfulness": 0.6,
+        "answer_relevance": 0.4
+      }
+    }
+  },
+  "summary": {
+    "faithfulness": {
+      "mean": 0.982,
+      "min": 0.9,
+      "max": 1.0,
+      "count": 11
+    },
+    "answer_relevance": {
+      "mean": 0.81,
+      "min": 0.3,
+      "max": 1.0,
+      "count": 11
+    },
+    "overall": {
+      "mean": 0.913,
+      "min": 0.72,
+      "max": 1.0,
+      "count": 11
+    }
+  }
+}
