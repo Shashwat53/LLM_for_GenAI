@@ -4,7 +4,7 @@
 
 **Course:** LLM for Generative AI
 
-**Project Partner:** New York State Health Department
+**Project Partner:** New York State Health Department - Medicaid Updates
 
 ## Project Organization
 
